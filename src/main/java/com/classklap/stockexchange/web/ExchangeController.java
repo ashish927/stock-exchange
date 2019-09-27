@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 public class ExchangeController {
 
@@ -21,6 +23,11 @@ public class ExchangeController {
 
     @PostMapping("/buyorsell")
     public ResponseEntity buyOrSell(@RequestBody Exchange exchangeRequest) {
+        return exchangeService.buyOrSell(exchangeRequest);
+    }
+
+    @PostMapping("/buy/multiple")
+    public ResponseEntity buyMultiple(@RequestBody List<Exchange> exchangeRequest) {
         return exchangeService.buyOrSell(exchangeRequest);
     }
 
